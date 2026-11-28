@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Satır Seçimi</title>
+<script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
+<style>
+body { font-family: "Segoe UI", Arial, sans-serif; font-size: 14px; color: #231f20; background: #ffffff; margin: 0; padding: 16px; }
+h1 { font-size: 18px; margin: 0 0 12px 0; }
+p { margin: 0 0 10px 0; line-height: 1.4; }
+.kutu { border: 1px solid #c8a35a; border-radius: 4px; padding: 10px 12px; margin-bottom: 12px; }
+.etiket { color: #6b6b6b; }
+.deger { font-weight: 600; }
+</style>
+</head>
+<body>
+<h1>Satır Seçimi</h1>
+<div class="kutu"><p id="durum">Başlatılıyor…</p></div>
+<p><span class="etiket">Son yazılan değer:</span> <span class="deger" id="son">-</span></p>
+<p><span class="etiket">Dosya açılınca kendiliğinden çalışma:</span> <span class="deger" id="acilis">-</span></p>
+<p class="etiket">Bu bölmeyi kapatabilirsiniz; eklenti arka planda çalışmayı sürdürür.</p>
+<script src="taskpane.js"></script>
+</body>
+</html>
