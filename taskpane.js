@@ -300,4 +300,3 @@ basla();
 else { yaz("durum", "Bu eklenti yalnız Excel'de çalışır."); }
 });
 })();
-
