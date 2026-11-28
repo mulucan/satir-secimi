@@ -221,11 +221,35 @@ document.addEventListener("visibilitychange", function () { kayit("v:" + documen
 } catch (e3) { /* yalniz tani icindir */ }
 }
 
+var belgeSozu = null;
+function belgeyleBasladi() {
+try {
+if (Office.context.requirements.isSetSupported("SharedRuntime", "1.1") &&
+Office.addin && Office.addin.getStartupBehavior) {
+return Office.addin.getStartupBehavior().then(
+function (d) { return String(d).toLowerCase() === "load"; },
+function () { return false; });
+}
+} catch (e) { /* asagidaki satir doner */ }
+return new OfficeExtension.Promise(function (coz) { coz(false); });
+}
+
+function bolmeyiGizle() {
+try {
+if (Office.addin && Office.addin.hide) {
+var s = Office.addin.hide();
+if (s && s.then) { s.then(function () { kayit("k"); }, function () { kayit("x:gizle"); }); }
+}
+} catch (e) { kayit("x:gizle"); }
+}
+
 function kendiligindenAc() {
 try {
 if (Office.context.requirements.isSetSupported("SharedRuntime", "1.1") &&
 Office.addin && Office.addin.setStartupBehavior) {
-return Office.addin.setStartupBehavior(Office.StartupBehavior.load).then(
+return (belgeSozu || sozVer()).then(function () {
+return Office.addin.setStartupBehavior(Office.StartupBehavior.load);
+}).then(
 function () { yaz("acilis", "açık"); },
 function () { yaz("acilis", "ayarlanamadı"); });
 }
@@ -268,7 +292,11 @@ taniYaz();
 
 taniDugmesi();
 Office.onReady(function (bilgi) {
-if (bilgi && bilgi.host === Office.HostType.Excel) { basla(); }
+if (bilgi && bilgi.host === Office.HostType.Excel) {
+belgeSozu = belgeyleBasladi();
+belgeSozu.then(function (evet) { if (evet) { bolmeyiGizle(); } });
+basla();
+}
 else { yaz("durum", "Bu eklenti yalnız Excel'de çalışır."); }
 });
 })();
