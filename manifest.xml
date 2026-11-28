@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1"
+xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+xmlns:bt="http://schemas.microsoft.com/office/officeappbasictypes/1.0"
+xmlns:ov="http://schemas.microsoft.com/office/taskpaneappversionoverrides"
+xsi:type="TaskPaneApp">
+<Id>c0fdbf57-ecab-452c-adcb-014ca3c23789</Id>
+<Version>1.0.0.0</Version>
+<ProviderName>Kurum içi</ProviderName>
+<DefaultLocale>tr-TR</DefaultLocale>
+<DisplayName DefaultValue="Satır Seçimi"/>
+<Description DefaultValue="Seçilen satırdaki değeri aynı çalışma kitabındaki bir hücreye yazar."/>
+<IconUrl DefaultValue="https://mulucan.github.io/satir-secimi/icon-32.png"/>
+<HighResolutionIconUrl DefaultValue="https://mulucan.github.io/satir-secimi/icon-64.png"/>
+<SupportUrl DefaultValue="https://mulucan.github.io/satir-secimi/index.html"/>
+<Hosts>
+<Host Name="Workbook"/>
+</Hosts>
+<Requirements>
+<Sets DefaultMinVersion="1.1">
+<Set Name="SharedRuntime" MinVersion="1.1"/>
+</Sets>
+</Requirements>
+<DefaultSettings>
+<SourceLocation DefaultValue="https://mulucan.github.io/satir-secimi/taskpane.html"/>
+</DefaultSettings>
+<Permissions>ReadWriteDocument</Permissions>
+<VersionOverrides xmlns="http://schemas.microsoft.com/office/taskpaneappversionoverrides" xsi:type="VersionOverridesV1_0">
+<Hosts>
+<Host xsi:type="Workbook">
+<Runtimes>
+<Runtime resid="Taskpane.Url" lifetime="long"/>
+</Runtimes>
+<DesktopFormFactor>
+<FunctionFile resid="Taskpane.Url"/>
+<ExtensionPoint xsi:type="PrimaryCommandSurface">
+<OfficeTab id="TabHome">
+<Group id="SatirSecimi.Grup">
+<Label resid="Grup.Etiket"/>
+<Icon>
+<bt:Image size="16" resid="Icon.16x16"/>
+<bt:Image size="32" resid="Icon.32x32"/>
+<bt:Image size="80" resid="Icon.80x80"/>
+</Icon>
+<Control xsi:type="Button" id="SatirSecimi.Dugme">
+<Label resid="Dugme.Etiket"/>
+<Supertip>
+<Title resid="Dugme.Etiket"/>
+<Description resid="Dugme.Aciklama"/>
+</Supertip>
+<Icon>
+<bt:Image size="16" resid="Icon.16x16"/>
+<bt:Image size="32" resid="Icon.32x32"/>
+<bt:Image size="80" resid="Icon.80x80"/>
+</Icon>
+<Action xsi:type="ShowTaskpane">
+<SourceLocation resid="Taskpane.Url"/>
+</Action>
+</Control>
+</Group>
+</OfficeTab>
+</ExtensionPoint>
+</DesktopFormFactor>
+</Host>
+</Hosts>
+<Resources>
+<bt:Images>
+<bt:Image id="Icon.16x16" DefaultValue="https://mulucan.github.io/satir-secimi/icon-16.png"/>
+<bt:Image id="Icon.32x32" DefaultValue="https://mulucan.github.io/satir-secimi/icon-32.png"/>
+<bt:Image id="Icon.80x80" DefaultValue="https://mulucan.github.io/satir-secimi/icon-80.png"/>
+</bt:Images>
+<bt:Urls>
+<bt:Url id="Taskpane.Url" DefaultValue="https://mulucan.github.io/satir-secimi/taskpane.html"/>
+</bt:Urls>
+<bt:ShortStrings>
+<bt:String id="Grup.Etiket" DefaultValue="Satır Seçimi"/>
+<bt:String id="Dugme.Etiket" DefaultValue="Durum"/>
+</bt:ShortStrings>
+<bt:LongStrings>
+<bt:String id="Dugme.Aciklama" DefaultValue="Seçilen satırdaki değeri hedef hücreye yazan eklentinin durumunu gösterir."/>
+</bt:LongStrings>
+</Resources>
+</VersionOverrides>
+</OfficeApp>
